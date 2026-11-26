@@ -33,4 +33,14 @@ class SimulacaoTest {
         assertTrue(bola.getY() >= Simulacao.RAIO, "y abaixo do limite: " + bola.getY());
         assertTrue(bola.getY() <= Simulacao.ALTURA - Simulacao.RAIO, "y acima do limite: " + bola.getY());
     }
+
+    @Test
+    void bolaMexeSeComAVelocidadeDada() {
+        Simulacao simulacao = novaSimulacao();
+        simulacao.passo(0.05);
+        Bola bola = simulacao.getBola();
+
+        assertEquals(3.575, bola.getX(), EPS);
+        assertEquals(2.25, bola.getY(), EPS);
+    }
 }
